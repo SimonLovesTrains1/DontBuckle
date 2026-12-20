@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Don't Buckle</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f3a6b">
@@ -106,7 +106,18 @@ kbd{font:500 11px 'JetBrains Mono',monospace;background:#2b313d;border-radius:4p
 #modal .mute{color:var(--mute)}.lv .row{display:flex;align-items:center;gap:6px;margin:0}
 .rule{background:#1f2530;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}.rule b{color:var(--gold)}
 .cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp thead td{font-size:12px;color:var(--mute)}.cmp td{padding:3px 0;border-bottom:1px solid #ffffff14}.num{text-align:right}.cmp .up{color:#5ee08a;font-weight:800}.cmp .old{color:var(--mute)}
-@media (max-width:700px){.chips{display:none}#home .hero{top:12px;left:12px;right:12px;padding:14px 16px 16px;background:rgba(15,58,107,.82);border-radius:16px;backdrop-filter:blur(3px)}.desc{font-size:15px}}
+@media (max-width:700px),(max-height:520px){
+  .chips{display:none}
+  #home .hero{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:auto;max-width:min(330px,calc(100vw - 20px));padding:12px 14px 14px;background:rgba(15,58,107,.84);border-radius:14px;backdrop-filter:blur(3px)}
+  .eyebrow{font-size:11px}
+  .ttl{font-size:clamp(40px,min(13vw,12vh),64px);margin-top:4px}
+  .tag{font-size:16px;margin-top:8px}
+  .desc{display:none}
+  #home .acts{margin-top:12px;gap:8px}
+  #home .btn{height:40px;padding:0 16px;font-size:15px}
+  .prog{font-size:12px;margin-top:8px}
+  .made{font-size:11px;bottom:max(8px,env(safe-area-inset-bottom))}
+}
 @media (prefers-reduced-motion:reduce){#home .van,#home .buckle{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
