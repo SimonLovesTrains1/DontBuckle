@@ -23,8 +23,8 @@
 :root{color-scheme:dark;--panel:rgba(20,24,31,.92);--ink:#fff;--mute:#aab4c3;--go:#43c26b;--red:#e5484d;--blue:#1e6ee6;--gold:#ffc940}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#0f3a6b;color:var(--ink);font:15px/1.4 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-user-select:none;user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.card{position:fixed;background:var(--panel);border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+canvas{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none;display:block}
+.card{position:fixed;background:var(--panel);border-radius:14px;padding:12px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #lvl{top:14px;left:14px;max-width:min(380px,calc(50vw - 24px))}
 #lvl h1{margin:0;font-size:19px;font-weight:800;line-height:1.15}
 #lvl p{margin:3px 0 0;color:var(--mute);font-size:13px}
@@ -57,7 +57,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #replay .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;gap:8px}
 #replay input{width:100%;margin-top:8px;accent-color:var(--gold)}
 #replay .mk{position:relative;height:0}#replay .mk i{position:absolute;top:-22px;width:3px;height:16px;background:var(--red);border-radius:2px}
-#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,14,28,.55);padding:16px;z-index:5}
+#modal{position:fixed;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;background:rgba(6,14,28,.55);padding:16px;z-index:5}
 #modal .box{background:#14181f;border-radius:18px;padding:24px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #modal h2{margin:0 0 6px;font-size:26px;font-weight:800;line-height:1.1}
 #modal h3{margin:16px 0 4px;font-size:11px;color:var(--mute);letter-spacing:.06em;font-weight:600}
@@ -88,12 +88,12 @@ kbd{font:500 11px 'JetBrains Mono',monospace;background:#2b313d;border-radius:4p
 }
 
 /* ---- Don't Buckle home ---- */
-#home{position:fixed;inset:0;z-index:4;display:none;overflow:hidden;background:#0f3a6b;color:#fff}
-#home>svg{position:absolute;inset:0;width:100%;height:100%}
-#home .hero{position:absolute;left:clamp(20px,5vw,64px);top:clamp(20px,6vh,52px);max-width:min(560px,calc(100vw - 40px))}
+#home{position:fixed;top:0;right:0;bottom:0;left:0;z-index:4;display:none;overflow:hidden;background:#0f3a6b;color:#fff}
+#home>svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+#home .hero{position:absolute;left:40px;top:36px;left:clamp(20px,5vw,64px);top:clamp(20px,6vh,52px);max-width:min(560px,calc(100vw - 40px))}
 .eyebrow{font:600 14px Inter,sans-serif;letter-spacing:.04em;color:#9cc6ff;margin:0}
-.ttl{font:400 clamp(72px,11vw,128px)/.9 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.01em;margin:10px 0 0;text-shadow:0 4px 0 rgba(0,0,0,.18)}.ttl span{color:#ff6b64}
-.tag{font:700 clamp(20px,2.2vw,26px)/1.25 Inter,sans-serif;margin:16px 0 0}
+.ttl{font:400 110px/.9 Anton,Impact,'Arial Narrow',sans-serif;font:400 clamp(72px,11vw,128px)/.9 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.01em;margin:10px 0 0;text-shadow:0 4px 0 rgba(0,0,0,.18)}.ttl span{color:#ff6b64}
+.tag{font:700 24px/1.25 Inter,sans-serif;font:700 clamp(20px,2.2vw,26px)/1.25 Inter,sans-serif;margin:16px 0 0}
 .desc{font-size:17px;line-height:1.5;color:#cfe0f5;margin:6px 0 0;max-width:440px}
 #home .acts{margin-top:22px}.btn.dark{background:rgba(20,24,31,.88)}
 .prog{margin:14px 0 0;font-size:14px;color:#cfe0f5}
@@ -108,9 +108,9 @@ kbd{font:500 11px 'JetBrains Mono',monospace;background:#2b313d;border-radius:4p
 .cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp thead td{font-size:12px;color:var(--mute)}.cmp td{padding:3px 0;border-bottom:1px solid #ffffff14}.num{text-align:right}.cmp .up{color:#5ee08a;font-weight:800}.cmp .old{color:var(--mute)}
 @media (max-width:700px),(max-height:520px){
   .chips{display:none}
-  #home .hero{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:auto;max-width:min(330px,calc(100vw - 20px));padding:12px 14px 14px;background:rgba(15,58,107,.84);border-radius:14px;backdrop-filter:blur(3px)}
+  #home .hero{top:10px;left:10px;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:auto;max-width:min(330px,calc(100vw - 20px));padding:12px 14px 14px;background:rgba(15,58,107,.84);border-radius:14px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
   .eyebrow{font-size:11px}
-  .ttl{font-size:clamp(40px,min(13vw,12vh),64px);margin-top:4px}
+  .ttl{font-size:56px;font-size:clamp(40px,min(13vw,12vh),64px);margin-top:4px}
   .tag{font-size:16px;margin-top:8px}
   .desc{display:none}
   #home .acts{margin-top:12px;gap:8px}
@@ -119,6 +119,9 @@ kbd{font:500 11px 'JetBrains Mono',monospace;background:#2b313d;border-radius:4p
   .made{font-size:11px;bottom:max(8px,env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){#home .van,#home .buckle{animation:none}}
+@supports not (inset:0){
+  .acts>*,.grp>*,.chips>*{margin:0 8px 8px 0}#tools button{margin-bottom:6px}.lv .row>*{margin-right:6px}.stars>*{margin-right:3px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -774,7 +777,7 @@ function moveCheck(j, tx, ty){
 }
 function startMove(j,e){
   const J=design.joints[j]; if (J.anchor){ toast('Anchors ▲ are fixed to the ground'); return; }
-  cv.setPointerCapture(e.pointerId); moving={ j, snap:JSON.stringify(design), x0:J.x, y0:J.y, res:{x:J.x,y:J.y,merge:-1,bad:new Set(),ok:true,why:''} };
+  if (cv.setPointerCapture && window.PointerEvent) try{ cv.setPointerCapture(e.pointerId); }catch(_){} moving={ j, snap:JSON.stringify(design), x0:J.x, y0:J.y, res:{x:J.x,y:J.y,merge:-1,bad:new Set(),ok:true,why:''} };
   armed=null; cv.style.cursor='grabbing';
 }
 function endMove(){
@@ -788,7 +791,7 @@ function endMove(){
     cleanup(); toast('Joints joined'); }
   else { persist(); updateHUD(); }
 }
-cv.addEventListener('pointerdown', e=>{
+const onDown = e=>{
   if (mode!=='build') return; const {px,py}=ptr(e); const x=wx(px), y=wy(py); mouse={x,y,px,py};
   if (e.button!==2 && (tool==='move' || e.shiftKey)){ const j=findJoint(x,y); if (j<0){ if(tool==='move') toast('Grab a joint ● to move it'); return; } startMove(j,e); return; }
   if (e.button===2 || tool==='erase'){ if(!eraseAt(x,y) && e.button!==2) toast('Nothing to erase there'); return; }
@@ -798,18 +801,26 @@ cv.addEventListener('pointerdown', e=>{
     return; }
   const j=findJoint(x,y);
   if (j<0){ toast('Start from a joint ● or an anchor ▲'); return; }
-  cv.setPointerCapture(e.pointerId); drag={from:j, px, py, moved:false};
-});
-cv.addEventListener('pointermove', e=>{ const {px,py}=ptr(e); mouse={x:wx(px),y:wy(py),px,py};
+  if (cv.setPointerCapture && window.PointerEvent) try{ cv.setPointerCapture(e.pointerId); }catch(_){} drag={from:j, px, py, moved:false};
+};
+const onMove = e=>{ const {px,py}=ptr(e); mouse={x:wx(px),y:wy(py),px,py};
   if (moving){ const r=moveCheck(moving.j, mouse.x, mouse.y); moving.res=r; const J=design.joints[moving.j]; J.x=r.x; J.y=r.y; return; }
-  if (drag && Math.hypot(px-drag.px,py-drag.py)>6) drag.moved=true; });
-cv.addEventListener('pointerup', e=>{
+  if (drag && Math.hypot(px-drag.px,py-drag.py)>6) drag.moved=true; };
+const onUp = e=>{
   if (moving){ endMove(); return; }
   if (!drag) return; const {px,py}=ptr(e); const x=wx(px), y=wy(py);
   if (!drag.moved){ armed=drag.from; drag=null; updateHUD(); return; }
   const ep=endpoint(drag.from,x,y,tool); if (ep.ok) addMember(drag.from,ep,tool); else if(ep.why) toast(ep.why);
   drag=null;
-});
+};
+if (window.PointerEvent){ cv.addEventListener('pointerdown',onDown); cv.addEventListener('pointermove',onMove); cv.addEventListener('pointerup',onUp); }
+else {
+  const fake=(t,src)=>({ clientX:t.clientX, clientY:t.clientY, button:src.button||0, shiftKey:!!src.shiftKey, pointerId:1, preventDefault(){} });
+  cv.addEventListener('touchstart', e=>{ e.preventDefault(); onDown(fake(e.changedTouches[0],e)); }, {passive:false});
+  cv.addEventListener('touchmove',  e=>{ e.preventDefault(); onMove(fake(e.changedTouches[0],e)); }, {passive:false});
+  cv.addEventListener('touchend',   e=>{ e.preventDefault(); onUp(fake(e.changedTouches[0],e)); }, {passive:false});
+  cv.addEventListener('mousedown', e=>onDown(fake(e,e))); addEventListener('mousemove', e=>onMove(fake(e,e))); addEventListener('mouseup', e=>onUp(fake(e,e)));
+}
 cv.addEventListener('pointerleave', ()=>{ if(!drag && !moving) mouse=null; });
 cv.addEventListener('pointercancel', ()=>{ if (moving){ design=JSON.parse(moving.snap); moving=null; updateHUD(); } });
 addEventListener('keydown', e=>{
